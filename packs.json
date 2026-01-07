@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Player of the Week",
+    "type": "POTW",
+    "card": "Highlight",
+    "active": true
+  },
+  {
+    "name": "Player of the Month",
+    "type": "POTM",
+    "card": "Highlight",
+    "active": true
+  },
+  {
+    "name": "Epic Legends",
+    "type": "Epic",
+    "card": "Epic",
+    "active": true
+  },
+  {
+    "name": "Showtime Stars",
+    "type": "Showtime",
+    "card": "Showtime",
+    "active": false
+  }
+]
