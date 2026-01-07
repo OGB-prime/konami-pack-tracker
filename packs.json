@@ -21,6 +21,6 @@
     "name": "Showtime Stars",
     "type": "Showtime",
     "card": "Showtime",
-    "active": false
+    "active": true 
   }
 ]
