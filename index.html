@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Konami eFootball Pack Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0f1a;
+  color: #fff;
+}
+header {
+  background: #11162a;
+  padding: 20px;
+  text-align: center;
+}
+.pack {
+  background: #161c35;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 12px;
+}
+.tag {
+  background: #00e5ff;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>⚽ Konami eFootball New Packs</h2>
+<p>Shows only ACTIVE packs</p>
+</header>
+
+<div id="packs"></div>
+<p id="empty" style="text-align:center;">No active packs right now.</p>
+
+<script>
+fetch("packs.json")
+.then(res => res.json())
+.then(data => {
+  let container = document.getElementById("packs");
+  let empty = document.getElementById("empty");
+  let active = false;
+
+  data.forEach(pack => {
+    if (!pack.active) return;
+
+    active = true;
+    let div = document.createElement("div");
+    div.className = "pack";
+
+    div.innerHTML = `
+      <span class="tag">${pack.type}</span>
+      <h3>${pack.name}</h3>
+      <p><b>Card Type:</b> ${pack.card}</p>
+      <p><b>Community Tips:</b></p>
+      <ul>
+        <li>Spin early after release</li>
+        <li>3–6 single spins</li>
+        <li>Stop after first good pull</li>
+      </ul>
+    `;
+    container.appendChild(div);
+  });
+
+  if (active) empty.style.display = "none";
+});
+</script>
+
+</body>
+</html>
